@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Contact Book Application
 
 A full-stack contact book application with MongoDB integration that demonstrates CRUD operations through both a web interface and MongoDB shell.
@@ -123,3 +124,7 @@ contact-book-app/
 ## License
 
 This project is open source and available under the MIT License.
+=======
+# MangoDB1
+website
+>>>>>>> 57e9e63fd0c4678c05875878fb38334fdedb9dda
