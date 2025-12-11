@@ -1,0 +1,97 @@
+# MongoDB Shell Commands for Contact Book
+
+## Connect to MongoDB
+mongo
+
+## Switch to contactbook database
+use contactbook
+
+## CREATE Operations
+
+# Insert a single contact
+db.contacts.insertOne({
+  name: "John Doe",
+  email: "john.doe@example.com",
+  phone: "+1234567890",
+  address: "123 Main St, City, State"
+})
+
+# Insert multiple contacts
+db.contacts.insertMany([
+  {
+    name: "Jane Smith",
+    email: "jane.smith@example.com",
+    phone: "+0987654321",
+    address: "456 Oak Ave, Town, State"
+  },
+  {
+    name: "Bob Johnson",
+    email: "bob.johnson@example.com",
+    phone: "+1122334455",
+    address: "789 Pine Rd, Village, State"
+  }
+])
+
+## READ Operations
+
+# Find all contacts
+db.contacts.find()
+
+# Find contacts with pretty formatting
+db.contacts.find().pretty()
+
+# Find a specific contact by name
+db.contacts.find({ name: "John Doe" })
+
+# Find contacts with specific criteria
+db.contacts.find({ email: { $regex: "example.com" } })
+
+## UPDATE Operations
+
+# Update a contact's phone number
+db.contacts.updateOne(
+  { name: "John Doe" },
+  { $set: { phone: "+9998887777" } }
+)
+
+# Update multiple contacts' addresses
+db.contacts.updateMany(
+  { address: { $regex: "State" } },
+  { $set: { address: "Updated Address" } }
+)
+
+# Replace an entire contact document
+db.contacts.replaceOne(
+  { name: "Bob Johnson" },
+  {
+    name: "Robert Johnson",
+    email: "robert.johnson@example.com",
+    phone: "+5556667777",
+    address: "New Address"
+  }
+)
+
+## DELETE Operations
+
+# Delete a specific contact
+db.contacts.deleteOne({ name: "Jane Smith" })
+
+# Delete contacts matching criteria
+db.contacts.deleteMany({ email: { $regex: "nonexistent" } })
+
+# Delete all contacts (WARNING: This will remove all documents!)
+# db.contacts.deleteMany({})
+
+## Additional Useful Commands
+
+# Count total contacts
+db.contacts.countDocuments()
+
+# Find contacts sorted by name
+db.contacts.find().sort({ name: 1 })
+
+# Limit results
+db.contacts.find().limit(2)
+
+# Skip results (useful for pagination)
+db.contacts.find().skip(1).limit(2)
